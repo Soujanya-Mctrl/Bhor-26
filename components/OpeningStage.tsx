@@ -1,18 +1,11 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { loadOpeningAssets, OPENING_ASSETS } from '@/lib/opening-assets';
 import { TextEffect } from './core/text-effect';
 import BhorPreloader from './ui/BhorPreloader';
 import ButterflyStage from './ui/ButterflyStage';
 import DitheredPixelReveal from './ui/DitheredPixelReveal';
-
-const VIDEO_SOURCES = [
-  '/videos/dithered-video-1.mp4',
-  '/videos/dithered-video-2.mp4',
-];
-
-const MEADOW_BG_SRC = '/assets/meadow-bg.jpg';
-const KGEC_LOGO_SRC = '/assets/kgec-logo.png';
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 const smoothstep = (edge0: number, edge1: number, x: number) => {
@@ -28,11 +21,19 @@ export function OpeningStage() {
   const currentScrollRef = useRef(0);
 
   const [isPreloading, setIsPreloading] = useState<boolean>(() => !hasPlayedPreloaderInDocument);
+  const [introActive, setIntroActive] = useState(() => hasPlayedPreloaderInDocument);
+  const [assets, setAssets] = useState(() => hasPlayedPreloaderInDocument ? OPENING_ASSETS : null);
+  const [assetProgress, setAssetProgress] = useState(0);
   const [scrollProgress, setScrollProgress] = useState(0);
 
+  const handleReveal = useCallback(() => setIntroActive(true), []);
   const handlePreloadComplete = useCallback(() => {
     hasPlayedPreloaderInDocument = true;
     setIsPreloading(false);
+  }, []);
+
+  useEffect(() => {
+    if (!hasPlayedPreloaderInDocument) return loadOpeningAssets(setAssetProgress, setAssets);
   }, []);
 
   useEffect(() => {
@@ -92,7 +93,14 @@ export function OpeningStage() {
       aria-label="Kalyani Government Engineering College opening stage"
       className="relative h-[360vh] w-full bg-[#080a10] text-white"
     >
-      {isPreloading && <BhorPreloader durationMs={4200} onComplete={handlePreloadComplete} />}
+      {isPreloading && (
+        <BhorPreloader
+          assetProgress={assetProgress}
+          ready={assets !== null}
+          onReveal={handleReveal}
+          onComplete={handlePreloadComplete}
+        />
+      )}
       <div className="sticky top-0 h-screen w-full overflow-hidden bg-[#080a10]">
         <div
           className="relative h-full w-full will-change-transform"
@@ -104,17 +112,17 @@ export function OpeningStage() {
             ).toFixed(4)})`,
           }}
         >
-          <ButterflyStage
-          videoSources={VIDEO_SOURCES}
+          {assets && <ButterflyStage
+          videoSources={assets.videos}
           count={8}
           flightSpeed={1}
           butterflyColorProgress={butterflyColorProgress}
           mouseParallax
           dualRays
-          active={!isPreloading}
+          active={introActive}
           backgroundLayer={
             <DitheredPixelReveal
-              src={MEADOW_BG_SRC}
+              src={assets.meadow}
               revealProgress={revealProgress}
               pixelSize={1}
               revealBlockSize={22}
@@ -141,7 +149,7 @@ export function OpeningStage() {
           <div className="relative flex h-screen items-center justify-center px-6 sm:px-12">
             {/* Top-left KGEC crest with generous corner spacing */}
             <img
-              src={KGEC_LOGO_SRC}
+              src={assets.logo}
               alt="Kalyani Government Engineering College crest"
               width={96}
               height={96}
@@ -162,7 +170,7 @@ export function OpeningStage() {
                 pointerEvents: introOpacity < 0.1 ? 'none' : 'auto',
               }}
             >
-              {!isPreloading && (
+              {introActive && (
                 <h2 className="font-sans text-2xl leading-tight font-semibold tracking-[0.12em] uppercase sm:text-4xl md:text-5xl">
                   <TextEffect
                     as="span"
@@ -224,7 +232,7 @@ export function OpeningStage() {
               </div>
             )}
           </div>
-          </ButterflyStage>
+          </ButterflyStage>}
         </div>
 
         {/* Seamless concave U-curved black-to-white dawn transition with delay & hold */}
