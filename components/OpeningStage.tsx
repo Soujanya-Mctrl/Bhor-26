@@ -361,7 +361,7 @@ export function OpeningStage() {
                     style={{ fontFamily: 'var(--font-display), Georgia, serif' }}
                   >
                     <TextEffect as="span" per="char" preset="fade" delay={0.14}>
-                      Students’ Union
+                      Students’ Association
                     </TextEffect>
                   </h1>
 
