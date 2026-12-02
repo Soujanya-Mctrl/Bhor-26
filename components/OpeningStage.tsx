@@ -92,8 +92,8 @@ export function OpeningStage() {
       const revealProgress = smoothstep(0.025, 0.26, p);
       const butterflyColorProgress = smoothstep(0.223, 0.372, p);
       const introOpacity = 1 - smoothstep(0.012, 0.1, p);
-      const quoteProgress = clamp01((p - 0.375) / (0.685 - 0.375));
-      const quoteBackdropIn = smoothstep(0.37, 0.4, p);
+      const quoteProgress = clamp01((p - 0.31) / (0.55 - 0.31));
+      const quoteBackdropIn = smoothstep(0.3, 0.34, p);
       const whiteTransition = smoothstep(0.75, 0.99, p);
       const stageOpacity = 1 - smoothstep(0.84, 0.985, p);
       const raysOpacity = (0.95 - revealProgress * 0.38) * stageOpacity;
@@ -160,7 +160,7 @@ export function OpeningStage() {
       rafId = 0;
       const diff = targetScrollRef.current - currentScrollRef.current;
       if (Math.abs(diff) > 0.00025) {
-        currentScrollRef.current += diff * 0.14;
+        currentScrollRef.current += diff * 0.17;
         applyProgress(currentScrollRef.current);
         rafId = requestAnimationFrame(tick);
       } else if (currentScrollRef.current !== targetScrollRef.current) {
@@ -394,7 +394,7 @@ export function OpeningStage() {
                   per="word"
                   preset="fade-in-blur"
                   progress={quoteProgressMV}
-                  progressRange={[0, 0.56]}
+                  progressRange={[0, 0.54]}
                   className="text-xl leading-[1.48] font-normal tracking-[0.01em] text-white drop-shadow-[0_3px_12px_rgba(0,0,0,0.95)] sm:text-3xl md:text-[2.15rem]"
                   style={{
                     fontFamily: 'var(--font-display), Georgia, serif',
@@ -409,7 +409,7 @@ export function OpeningStage() {
                   per="word"
                   preset="fade-in-blur"
                   progress={quoteProgressMV}
-                  progressRange={[0.5, 1]}
+                  progressRange={[0.46, 1]}
                   className="mt-4 text-lg leading-[1.5] font-normal tracking-[0.02em] text-[#e2ebff] italic drop-shadow-[0_3px_12px_rgba(0,0,0,0.95)] sm:mt-5 sm:text-2xl md:text-[1.7rem]"
                   style={{
                     fontFamily: 'var(--font-display), Georgia, serif',
