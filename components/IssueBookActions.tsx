@@ -15,7 +15,7 @@ export default function IssueBookActions() {
     if (resolvedPdfUrl) {
       const link = document.createElement('a');
       link.href = resolvedPdfUrl;
-      link.download = 'bhor-26-magazine.pdf';
+      link.download = 'bhor2026.pdf';
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
       document.body.appendChild(link);

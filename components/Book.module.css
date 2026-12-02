@@ -2,6 +2,101 @@
   will-change: transform;
 }
 
-.turningLeaf {
-  will-change: clip-path, transform;
+.flipBook {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Ensure StPageFlip shadow layers never block touch or pointer interaction */
+.flipBook :global(.stf__outerShadow),
+.flipBook :global(.stf__innerShadow),
+.flipBook :global(.stf__hardShadow),
+.flipBook :global(.stf__hardInnerShadow) {
+  pointer-events: none;
+}
+
+.pageSheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  background: #ffffff;
+  border: 1px solid #c8c2b4;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.34);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.bookStage[data-theme='dark'] .pageSheet {
+  background: #0d1019;
+  border-color: #303443;
+  box-shadow: 0 24px 62px rgba(0, 0, 0, 0.65);
+}
+
+/* Glossy coated-paper specular sheen across every page (mobile & desktop) */
+.pageGloss {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      116deg,
+      rgba(255, 255, 255, 0.24) 0%,
+      rgba(255, 255, 255, 0.06) 22%,
+      rgba(255, 255, 255, 0) 41%,
+      rgba(255, 255, 255, 0.19) 53%,
+      rgba(255, 255, 255, 0.03) 67%,
+      rgba(255, 255, 255, 0.14) 100%
+    );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.08);
+  mix-blend-mode: screen;
+}
+
+/* Spine curvature shadow + glossy gutter catchlight */
+.pageSpineShadow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.flipBook :global(.stf__wrapper.--landscape) :global(.stf__item.--left) .pageSpineShadow {
+  background: linear-gradient(
+    90deg,
+    transparent 74%,
+    rgba(255, 255, 255, 0.18) 86%,
+    rgba(0, 0, 0, 0.08) 93%,
+    rgba(0, 0, 0, 0.36) 100%
+  );
+}
+
+.flipBook :global(.stf__wrapper.--landscape) :global(.stf__item.--right) .pageSpineShadow {
+  background: linear-gradient(
+    270deg,
+    transparent 74%,
+    rgba(255, 255, 255, 0.18) 86%,
+    rgba(0, 0, 0, 0.08) 93%,
+    rgba(0, 0, 0, 0.36) 100%
+  );
+}
+
+.flipBook :global(.stf__wrapper.--portrait) :global(.stf__item) .pageSpineShadow {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.24) 0%,
+      rgba(255, 255, 255, 0.18) 5%,
+      transparent 14%
+    ),
+    linear-gradient(
+      270deg,
+      rgba(0, 0, 0, 0.14) 0%,
+      rgba(255, 255, 255, 0.2) 2.5%,
+      transparent 8%
+    );
 }

@@ -55,6 +55,7 @@ function ReaderContent() {
       title={config.title}
       subtitle={config.subtitle}
       pdfUrl={resolvedPdfUrl}
+      pdfFileName={`bhor${config.year}.pdf`}
       initialTheme="light"
     />
   );

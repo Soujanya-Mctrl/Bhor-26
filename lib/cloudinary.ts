@@ -41,7 +41,7 @@ export const EDITIONS: Record<EditionKey, EditionConfig> = {
     title: 'Bhor 2025',
     subtitle: 'Annual magazine by KGEC Students’ Union',
     totalPages: 57,
-    hasPdf: false,
+    hasPdf: true,
   },
   '2024': {
     key: '2024',
@@ -51,7 +51,7 @@ export const EDITIONS: Record<EditionKey, EditionConfig> = {
     title: 'Bhor 2024',
     subtitle: 'Annual magazine by KGEC Students’ Union',
     totalPages: 43,
-    hasPdf: false,
+    hasPdf: true,
   },
   '2023': {
     key: '2023',
@@ -61,7 +61,7 @@ export const EDITIONS: Record<EditionKey, EditionConfig> = {
     title: 'Bhor 2023',
     subtitle: 'Annual magazine by KGEC Students’ Union',
     totalPages: 48,
-    hasPdf: false,
+    hasPdf: true,
   },
 };
 
@@ -125,8 +125,11 @@ export const ESPEKTRO_TRAIL_IMAGES: readonly string[] = ESPEKTRO_SLUGS.map((slug
 );
 
 /** Attachment download URL for a Cloudinary magazine PDF (`id.pdf`). */
-export function pdfDownload(id: string): string {
-  return `${BASE_UPLOAD_URL}/fl_attachment/${id}.pdf`;
+export function pdfDownload(id: string, attachmentName?: string): string {
+  const attachment = attachmentName
+    ? `fl_attachment:${encodeURIComponent(attachmentName)}`
+    : 'fl_attachment';
+  return `${BASE_UPLOAD_URL}/${attachment}/${id}.pdf`;
 }
 
 export function getCloudinaryPageUrl(
@@ -143,7 +146,7 @@ export function getMagazinePdfUrl(edition: EditionKey = '2026'): string {
   if (edition === '2026' && envUrl) return envUrl;
   const config = EDITIONS[edition];
   if (!config.hasPdf) return '';
-  return pdfDownload(config.id);
+  return pdfDownload(config.id, `bhor${config.year}`);
 }
 
 export function buildEditionPages(
